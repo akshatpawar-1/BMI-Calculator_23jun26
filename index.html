@@ -1,174 +1,214 @@
 <html>
-	<head>
-		<title>BMI Calculator</title>
-		
-		<style>
-			*{
-    				font-size:25px;
-    				text-align:center;
-    				box-sizing:border-box;
-			}
+<head>
+    <title>BMI Calculator</title>
 
-			h1
-			{
-    				color:red;
-    				font-size:30px;
-    				margin-bottom:25px;
-    				text-shadow:2px 2px 5px lightgray;
-			}
+    <style>
+        *{
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
 
-			body
-			{
-    				background:linear-gradient(135deg,#e0f2fe,#f0f9ff);
+        body{
+            margin:0;
+            min-height:75vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#fef9c3,#fffbeb);
+        }
 
-    				display:flex;
-    				flex-direction:column;
+        h1{
+            font-size:29px;
+            color:#854d0e;
+            margin-bottom:20px;
+            text-shadow:1px 1px 10px rgba(0,0,0,0.08);
+        }
 
-    				justify-content:center;
-    				align-items:center;
+        .fc{
+            width:90%;
+            max-width:420px;
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.12);
+            transition:0.3s;
+        }
 
-    				min-height:75vh;
-			}
+        .fc:hover{
+            transform:translateY(-4px);
+        }
 
-			.fc
-			{
-    				border:none;
-    				padding:3%;
-    				width:30%;
+        input[type="number"]{
+            width:100%;
+            padding:12px;
+            border-radius:12px;
+            border:1px solid #cbd5e1;
+            outline:none;
+            font-size:18px;
+            margin-bottom:15px;
+            text-align:center;
+        }
 
-    				border-radius:25px;
+        input[type="number"]:focus{
+            border-color:#ca8a04;
+            box-shadow:0 0 8px rgba(202,138,4,0.3);
+        }
 
-    				background-color:white;
+        .section{
+            margin:15px 0;
+            padding:10px;
+        }
 
-    				box-shadow:0px 10px 30px rgba(0,0,0,0.15);
+        label{
+            font-size:16px;
+            display:block;
+            margin-bottom:6px;
+            color:#854d0e;
+            text-align:center;
+        }
 
-    				transition:0.3s;
-			}
+        .btn-row{
+            display:flex;
+            gap:12px;
+            margin-top:15px;
+        }
 
-			.fc:hover
-			{
-   				transform:translateY(-5px);
-			}
+        .btn, .rebtn{
+            flex:1;
+            padding:12px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
 
-			input
-			{
-    				border:2px solid #cbd5e1;
-    				border-radius:12px;
+        .btn{
+            background:#ca8a04;
+            color:white;
+        }
 
-    				padding:12px;
+        .btn:hover{
+            background:#a16207;
+            transform:scale(1.03);
+        }
 
-    				width:90%;
+        .rebtn{
+            background:#ef4444;
+            color:white;
+        }
 
-    				outline:none;
+        .rebtn:hover{
+            background:#dc2626;
+            transform:scale(1.03);
+        }
 
-    				transition:0.3s;
-			}
+        #msg{
+            margin-top:20px;
+            font-size:23px;
+            font-weight:bold;
+            color:#111827;
+            text-align:center;
+        }
 
-			input:focus
-			{
-    				border-color:#2563eb;
-
-    				box-shadow:0px 0px 10px rgba(37,99,235,0.3);
-			}
-
-			.btn
-			{
-
-    				border-radius:12px;
-
-    				padding:3%;
-
-				width:35%;
-
-    				cursor:pointer;
-
-    				transition:0.3s;
-			}
-
-			.btn:hover
-			{
-    				background-color:blue;
-		
-				color:white;
-
-    				transform:scale(1.05);
-			}
-
-			#msg
-			{
-    				margin-top:25px;
-    				font-weight:bold;
-			}
-		</style>
-	</head>
+        .note{
+            margin-top:18px;
+            padding-top:14px;
+            border-top:1px dashed #e7d5c5;
+            font-size:13px;
+            color:#a8a29e;
+            text-align:center;
+        }
+    </style>
+</head>
 
 <body>
-	<h1>Body-Mass-Index Calculator</h1>
-	<div class="fc">
-	<form onSubmit="calculate()">
-		<input type="number" step="any" id="w" min="1"
-		placeholder="Enter Weight (kg)"/>
-		<br/><br/>
 
-		<input type="number" step="any" id="h" min="1"
-		placeholder="Enter Height (m)"/>
-		<br/><br/>
+<h1>Body-Mass-Index Calculator</h1>
 
-		<input type="submit" class="btn "value="Calculate"/>
-	</form>
-	</div>
-		<h2 id="msg"></h2>
+<div class="fc">
+    <form onsubmit="calculate(event)">
+
+        <div class="section">
+            <label for="w">Weight (kg)</label>
+            <input type="number" step="any" id="w" min="1" placeholder="e.g. 65" />
+        </div>
+
+        <div class="section">
+            <label for="h">Height (m)</label>
+            <input type="number" step="any" id="h" min="1" placeholder="e.g. 1.7" />
+        </div>
+
+        <div class="btn-row">
+            <input type="submit" class="btn" value="Calculate" />
+            <input type="button" class="rebtn" value="Reset" onclick="resetForm()" />
+        </div>
+
+        <div class="note">Note : BMI Category is as per Indian standards</div>
+
+    </form>
+</div>
+
+<h2 id="msg"></h2>
 
 <script>
+function calculate(event)
+{
+    event.preventDefault();
 
-	function calculate()
-	{
-		event.preventDefault();
-		let w = document.getElementById("w");
-		let h = document.getElementById("h");
-		let msg = document.getElementById("msg");
+    let w = document.getElementById("w");
+    let h = document.getElementById("h");
+    let msg = document.getElementById("msg");
 
-		if(w.value==="")
-		{
-			alert("Please Enter Weight");
-			msg.innerHTML="";
-			w.focus();
-			return;
-		}
+    if(w.value==="")
+    {
+        alert("Please Enter Weight");
+        msg.innerHTML="";
+        w.focus();
+        return;
+    }
+    if(h.value==="")
+    {
+        alert("Please Enter Height");
+        msg.innerHTML="";
+        h.focus();
+        return;
+    }
 
-		if(h.value==="")
-		{
-			alert("Please Enter Height");
-			msg.innerHTML="";
-			h.focus();
-			return;
-		}
-		
-		let wt = parseFloat(w.value);
-		let ht = parseFloat(h.value);
+    let wt = parseFloat(w.value);
+    let ht = parseFloat(h.value);
+    let bmi = wt/(ht*ht);
+    let cat = "";
+    let color = "";
 
-		let bmi = wt/(ht*ht);
-		let cat =""
-		let color=""
-		if(bmi<18.5){
-			cat="UnderWeight";
-			color="lightcoral";
-		}
-		else if(bmi>=18.5 && bmi<=22.9){
-			cat="Normal";
-			color="gold";
-		}
-		else if(bmi>=23 && bmi<=24.9){
-			cat="OverWeight";
-			color="red";
-		}
-		else{
-			cat="Obese";
-			color="purple";
-		}
-		
-		msg.innerHTML = "BMI for weight : " + wt + " & height : "+ht+" is <span style='color:green'>" + bmi.toFixed(2) + "</span> <br/> BMI Categary(as per Indian standards) : <span style='color:"+color+"'> "+cat+"</span>";
-	}
+    if(bmi<18.5){
+        cat="UnderWeight";
+        color="lightcoral";
+    }
+    else if(bmi>=18.5 && bmi<=22.9){
+        cat="Normal";
+        color="#ca8a04";
+    }
+    else if(bmi>=23 && bmi<=24.9){
+        cat="OverWeight";
+        color="red";
+    }
+    else{
+        cat="Obese";
+        color="purple";
+    }
+
+    msg.innerHTML = "BMI for weight : " + wt + " & height : " + ht + " is <span style='color:green'>" + bmi.toFixed(2) + "</span><br/>BMI Category : <span style='color:" + color + "'>" + cat + "</span>";
+}
+
+function resetForm()
+{
+    document.getElementById("w").value = "";
+    document.getElementById("h").value = "";
+    document.getElementById("msg").innerHTML = "";
+}
 </script>
+
 </body>
 </html>
